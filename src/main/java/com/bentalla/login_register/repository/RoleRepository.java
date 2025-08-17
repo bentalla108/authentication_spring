@@ -1,0 +1,17 @@
+// ===== RoleRepository.java =====
+package com.bentalla.login_register.repository;
+
+import com.bentalla.login_register.entity.RoleEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface RoleRepository extends JpaRepository<RoleEntity, Long> {
+
+    boolean existsByRole(String name);
+
+    Optional<RoleEntity> findByRole(String name);
+}
+
